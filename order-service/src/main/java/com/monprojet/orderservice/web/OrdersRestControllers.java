@@ -23,10 +23,20 @@ public class OrdersRestControllers {
 
     @GetMapping("/orders")
     public List<Order> findAllOrders(){
-        return orderRepository.findAll();
+        List<Order> allOrders = orderRepository.findAll();
+        allOrders.forEach(o->{
+            o.getProductItems().forEach(pi->{
+                pi.setProduct(inventoryRestClient.findProductById(pi.getProductId()));
+            });
+        });
+        return allOrders;
     }
     @GetMapping("/orders/{id}")
     public Order findOrderById(@PathVariable String id){
-       return orderRepository.findById(id).get();
+        Order order = orderRepository.findById(id).get();
+        order.getProductItems().forEach(pi->{
+            pi.setProduct(inventoryRestClient.findProductById(pi.getProductId()));
+        });
+        return order;
     }
 }
