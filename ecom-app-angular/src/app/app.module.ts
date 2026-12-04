@@ -8,6 +8,7 @@ import { ProductsComponent } from './ui/products/products.component';
 import {HttpClient, provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
 import {KeycloakAngularModule, KeycloakService} from 'keycloak-angular';
 import { OrdersComponent } from './ui/orders/orders.component';
+import { OrderDetailsComponent } from './ui/order-details/order-details.component';
 
 function initializeKeycloak(keycloak: KeycloakService) {
   return () =>
@@ -29,7 +30,8 @@ function initializeKeycloak(keycloak: KeycloakService) {
     AppComponent,
     CustomersComponent,
     ProductsComponent,
-    OrdersComponent
+    OrdersComponent,
+    OrderDetailsComponent
   ],
   imports: [
     BrowserModule,
